@@ -12,6 +12,7 @@ import java.awt.FontMetrics;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.RenderingHints;
+import java.awt.Window;
 import java.awt.GraphicsEnvironment;
 import java.awt.GridBagLayout;
 import java.awt.Image;
@@ -37,6 +38,7 @@ import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JComponent;
+import javax.swing.JDialog;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JSpinner;
@@ -133,12 +135,17 @@ public final class Tema {
         return kartu;
     }
 
-    public static JLabel judul(String teks) {
+    /** Label rata kiri dengan font dan warna tertentu. */
+    public static JLabel label(String teks, int gaya, int ukuran, Color warna) {
         JLabel label = new JLabel(teks);
-        label.setFont(font(Font.BOLD, 28));
-        label.setForeground(HITAM);
+        label.setFont(font(gaya, ukuran));
+        label.setForeground(warna);
         label.setAlignmentX(Component.LEFT_ALIGNMENT);
         return label;
+    }
+
+    public static JLabel judul(String teks) {
+        return label(teks, Font.BOLD, 28, HITAM);
     }
 
     /** Judul halaman dengan keterangan singkat abu-abu di bawahnya. */
@@ -147,21 +154,28 @@ public final class Tema {
         kepala.setLayout(new BoxLayout(kepala, BoxLayout.Y_AXIS));
         kepala.setOpaque(false);
         kepala.add(judul(teksJudul));
-        JLabel label = new JLabel(keterangan);
-        label.setFont(font(Font.PLAIN, 14));
-        label.setForeground(TEKS_SEKUNDER);
-        label.setAlignmentX(Component.LEFT_ALIGNMENT);
         kepala.add(Box.createVerticalStrut(2));
-        kepala.add(label);
+        kepala.add(label(keterangan, Font.PLAIN, 14, TEKS_SEKUNDER));
         return kepala;
+    }
+
+    /** Latar krem dan jarak tepi yang sama untuk setiap halaman menu. */
+    public static void halaman(JPanel panel) {
+        panel.setBackground(KREM);
+        panel.setBorder(BorderFactory.createEmptyBorder(28, 32, 28, 32));
+    }
+
+    /** Dialog form: tutup = buang, ukuran tetap, di tengah jendela pemilik. */
+    public static void siapkanDialog(JDialog dialog, Window pemilik) {
+        dialog.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
+        dialog.setResizable(false);
+        dialog.pack();
+        dialog.setLocationRelativeTo(pemilik);
     }
 
     /** Menambahkan label + field (kolom teks atau dropdown) ke kartu form, dengan jarak di bawahnya. */
     public static void tambahField(JPanel kartu, String teksLabel, JComponent field) {
-        JLabel label = new JLabel(teksLabel);
-        label.setFont(font(Font.BOLD, 13));
-        label.setForeground(TEKS_SEKUNDER);
-        label.setAlignmentX(Component.LEFT_ALIGNMENT);
+        JLabel label = label(teksLabel, Font.BOLD, 13, TEKS_SEKUNDER);
         label.setLabelFor(field);
 
         field.setFont(font(Font.PLAIN, 14));
@@ -185,6 +199,13 @@ public final class Tema {
         tombol.setAlignmentX(Component.LEFT_ALIGNMENT);
         tombol.setMaximumSize(new Dimension(LEBAR_FORM, 40));
         tombol.setPreferredSize(new Dimension(LEBAR_FORM, 40));
+        return tombol;
+    }
+
+    /** Tombol utama yang ukurannya mengikuti teks, bukan selebar form. */
+    public static JButton tombolKecil(String teks) {
+        JButton tombol = tombolUtama(teks);
+        tombol.setPreferredSize(null);
         return tombol;
     }
 
@@ -273,6 +294,13 @@ public final class Tema {
         tabel.getTableHeader().setReorderingAllowed(false);
         tabel.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         return tabel;
+    }
+
+    /** Lebar relatif kolom, urut dari kolom pertama. */
+    public static void lebarKolom(JTable tabel, int... lebar) {
+        for (int i = 0; i < lebar.length; i++) {
+            tabel.getColumnModel().getColumn(i).setPreferredWidth(lebar[i]);
+        }
     }
 
     /** Kolom angka (Rupiah, jumlah) rata kanan agar digitnya sejajar. */

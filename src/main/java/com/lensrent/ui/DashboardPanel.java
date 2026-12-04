@@ -29,8 +29,7 @@ public class DashboardPanel extends JPanel {
 
     public DashboardPanel(AlatService alatService, TransaksiService transaksiService) {
         super(new BorderLayout(0, 16));
-        setBackground(Tema.KREM);
-        setBorder(BorderFactory.createEmptyBorder(28, 32, 28, 32));
+        Tema.halaman(this);
 
         LocalDate hariIni = LocalDate.now();
         List<Transaksi> semua = transaksiService.semua();
@@ -99,19 +98,11 @@ public class DashboardPanel extends JPanel {
 
         kartu.add(garis);
         kartu.add(Box.createVerticalStrut(12));
-        kartu.add(teks(judul, Font.BOLD, 12, Tema.TEKS_SEKUNDER));
+        kartu.add(Tema.label(judul, Font.BOLD, 12, Tema.TEKS_SEKUNDER));
         kartu.add(Box.createVerticalStrut(6));
-        kartu.add(teks(nilai, Font.BOLD, 26, Tema.HITAM));
+        kartu.add(Tema.label(nilai, Font.BOLD, 26, Tema.HITAM));
         kartu.add(Box.createVerticalStrut(2));
-        kartu.add(teks(keterangan, Font.PLAIN, 13, Tema.TEKS_SEKUNDER));
+        kartu.add(Tema.label(keterangan, Font.PLAIN, 13, Tema.TEKS_SEKUNDER));
         return kartu;
-    }
-
-    private static JLabel teks(String isi, int gaya, int ukuran, Color warna) {
-        JLabel label = new JLabel(isi);
-        label.setFont(Tema.font(gaya, ukuran));
-        label.setForeground(warna);
-        label.setAlignmentX(Component.LEFT_ALIGNMENT);
-        return label;
     }
 }

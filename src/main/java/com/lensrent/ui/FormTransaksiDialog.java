@@ -107,10 +107,7 @@ public class FormTransaksiDialog extends JDialog {
         perbaruiTotal();
 
         setContentPane(kartu);
-        setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
-        setResizable(false);
-        pack();
-        setLocationRelativeTo(pemilik);
+        Tema.siapkanDialog(this, pemilik);
     }
 
     private static JPanel kolom() {

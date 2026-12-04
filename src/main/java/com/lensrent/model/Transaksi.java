@@ -6,6 +6,7 @@ import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 /** Satu kali sewa oleh satu penyewa; alat yang disewa ada di DetailTransaksi. */
 @Entity
@@ -75,6 +76,11 @@ public class Transaksi {
     /** Denda telat + kerusakan; 0 jika belum dikembalikan. */
     public long getTotalDenda() {
         return (dendaTelat == null ? 0 : dendaTelat) + (dendaKerusakan == null ? 0 : dendaKerusakan);
+    }
+
+    /** Contoh: "Canon EOS R6 x1, Tripod x2". */
+    public String ringkasanAlat() {
+        return detail.stream().map(d -> d.getAlat().getNama() + " x" + d.getJumlah()).collect(Collectors.joining(", "));
     }
 
     public Long getId() { return id; }

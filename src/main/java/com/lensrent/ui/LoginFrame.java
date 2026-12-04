@@ -36,10 +36,7 @@ public class LoginFrame extends JFrame {
 
         JPanel kartu = Tema.kartuForm();
         kartu.add(Tema.judul("Masuk"));
-        JLabel subjudul = new JLabel("Khusus admin toko LensRent.");
-        subjudul.setFont(Tema.font(Font.PLAIN, 14));
-        subjudul.setForeground(Tema.TEKS_SEKUNDER);
-        kartu.add(subjudul);
+        kartu.add(Tema.label("Khusus admin toko LensRent.", Font.PLAIN, 14, Tema.TEKS_SEKUNDER));
         kartu.add(Box.createVerticalStrut(24));
 
         Tema.tambahField(kartu, "Username", fieldUsername);

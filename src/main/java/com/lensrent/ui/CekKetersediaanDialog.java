@@ -33,8 +33,7 @@ public class CekKetersediaanDialog extends JDialog {
         this.alatService = alatService;
         this.transaksiService = transaksiService;
 
-        JButton tombolCek = Tema.tombolUtama("Cek");
-        tombolCek.setPreferredSize(null); // ukuran mengikuti teks, bukan selebar form
+        JButton tombolCek = Tema.tombolKecil("Cek");
 
         JPanel saringan = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
         saringan.setOpaque(false);

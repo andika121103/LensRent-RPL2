@@ -8,8 +8,6 @@ import java.awt.BorderLayout;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Supplier;
-import java.util.stream.Collectors;
-import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -32,11 +30,9 @@ public class TransaksiSewaPanel extends JPanel {
         super(new BorderLayout(0, 16));
         this.transaksiService = transaksiService;
         this.pembayaranService = pembayaranService;
-        setBackground(Tema.KREM);
-        setBorder(BorderFactory.createEmptyBorder(28, 32, 28, 32));
+        Tema.halaman(this);
 
-        JButton tombolCatat = Tema.tombolUtama("Catat Transaksi");
-        tombolCatat.setPreferredSize(null); // ukuran mengikuti teks, bukan selebar form
+        JButton tombolCatat = Tema.tombolKecil("Catat Transaksi");
         JButton tombolNota = new JButton("Cetak Nota (PDF)");
         tombolNota.addActionListener(e -> cetakNota(this::transaksiTerpilih));
         JPanel tombol = new JPanel();
@@ -53,10 +49,7 @@ public class TransaksiSewaPanel extends JPanel {
         add(atas, BorderLayout.NORTH);
         tabel.getColumnModel().getColumn(0).setMaxWidth(60);
         // lebar relatif kolom; Alat paling lebar karena memuat beberapa nama alat
-        int[] lebar = {45, 140, 165, 105, 105, 65, 265, 115};
-        for (int i = 0; i < lebar.length; i++) {
-            tabel.getColumnModel().getColumn(i).setPreferredWidth(lebar[i]);
-        }
+        Tema.lebarKolom(tabel, 45, 140, 165, 105, 105, 65, 265, 115);
         Tema.rataKanan(tabel, 7);
         add(new JScrollPane(tabel), BorderLayout.CENTER);
 
@@ -95,11 +88,8 @@ public class TransaksiSewaPanel extends JPanel {
         daftar.clear();
         for (Transaksi t : transaksiService.semua()) {
             daftar.add(t);
-            String alat = t.getDetail().stream()
-                    .map(d -> d.getAlat().getNama() + " x" + d.getJumlah())
-                    .collect(Collectors.joining(", "));
             model.addRow(new Object[] {t.getId(), t.getPenyewa().getNama(), t.getPenyewa().getNoKtp(), Tema.teksTanggal(t.getTanggalSewa()),
-                Tema.teksTanggal(t.getTanggalKembali()), t.getLamaHari() + " hari", alat, Tema.rupiah(t.getTotal())});
+                Tema.teksTanggal(t.getTanggalKembali()), t.getLamaHari() + " hari", t.ringkasanAlat(), Tema.rupiah(t.getTotal())});
         }
     }
 }

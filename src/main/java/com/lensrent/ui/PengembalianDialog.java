@@ -6,8 +6,6 @@ import java.awt.Component;
 import java.awt.Font;
 import java.awt.Window;
 import java.time.LocalDate;
-import java.time.temporal.ChronoUnit;
-import java.util.stream.Collectors;
 import javax.swing.Box;
 import javax.swing.JButton;
 import javax.swing.JDialog;
@@ -37,15 +35,9 @@ public class PengembalianDialog extends JDialog {
         JPanel kartu = Tema.kartuForm();
         kartu.add(Tema.judul("Pengembalian No " + transaksi.getId()));
         kartu.add(Box.createVerticalStrut(8));
-        String alat = transaksi.getDetail().stream()
-                .map(d -> d.getAlat().getNama() + " x" + d.getJumlah())
-                .collect(Collectors.joining(", "));
-        JLabel info = new JLabel("<html><div style='width:300px'>" + transaksi.getPenyewa().getNama()
+        kartu.add(Tema.label("<html><div style='width:300px'>" + transaksi.getPenyewa().getNama()
                 + "<br>Jadwal kembali: " + Tema.teksTanggal(transaksi.getTanggalKembali())
-                + "<br>" + alat + "</div></html>");
-        info.setForeground(Tema.TEKS_SEKUNDER);
-        info.setAlignmentX(Component.LEFT_ALIGNMENT);
-        kartu.add(info);
+                + "<br>" + transaksi.ringkasanAlat() + "</div></html>", Font.PLAIN, 14, Tema.TEKS_SEKUNDER));
         kartu.add(Box.createVerticalStrut(16));
 
         Tema.tambahField(kartu, "Tanggal Dikembalikan", fieldTanggal);
@@ -72,10 +64,7 @@ public class PengembalianDialog extends JDialog {
         perbaruiDenda();
 
         setContentPane(kartu);
-        setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
-        setResizable(false);
-        pack();
-        setLocationRelativeTo(pemilik);
+        Tema.siapkanDialog(this, pemilik);
     }
 
     /** "50.000" atau "50000" menjadi 50000; kosong = 0. */
@@ -93,10 +82,9 @@ public class PengembalianDialog extends JDialog {
     /** Hanya pratinjau; denda yang tersimpan dihitung ulang oleh TransaksiService. */
     private void perbaruiDenda() {
         LocalDate tanggal = Tema.tanggalTerakhir(fieldTanggal);
-        long hari = Math.max(0, ChronoUnit.DAYS.between(transaksi.getTanggalKembali(), tanggal));
         try {
             long telat = TransaksiService.dendaTelat(transaksi, tanggal);
-            String teks = "Denda telat (" + hari + " hari): " + Tema.rupiah(telat);
+            String teks = "Denda telat (" + transaksi.getHariTerlambat(tanggal) + " hari): " + Tema.rupiah(telat);
             try {
                 teks += "<br>Total denda: " + Tema.rupiah(Math.addExact(telat, bacaRupiah(fieldKerusakan.getText())));
             } catch (IllegalArgumentException e) {

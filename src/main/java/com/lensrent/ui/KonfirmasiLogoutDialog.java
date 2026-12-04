@@ -21,17 +21,11 @@ public class KonfirmasiLogoutDialog extends JDialog {
                                   TransaksiService transaksiService, PembayaranService pembayaranService) {
         super(frameAktif, "Logout", true); // true = modal
 
-        JLabel judul = new JLabel("Keluar dari LensRent?");
-        judul.setFont(Tema.font(Font.BOLD, 20));
-        judul.setForeground(Tema.HITAM);
-
-        JLabel teks = new JLabel("Anda akan keluar dari akun ini.");
-        teks.setFont(Tema.font(Font.PLAIN, 14));
-        teks.setForeground(Tema.TEKS_SEKUNDER);
+        JLabel judul = Tema.label("Keluar dari LensRent?", Font.BOLD, 20, Tema.HITAM);
+        JLabel teks = Tema.label("Anda akan keluar dari akun ini.", Font.PLAIN, 14, Tema.TEKS_SEKUNDER);
 
         JButton tombolBatal = new JButton("Batal");
-        JButton tombolLogout = Tema.tombolUtama("Ya, Logout");
-        tombolLogout.setPreferredSize(null); // ukuran mengikuti teks, bukan selebar form
+        JButton tombolLogout = Tema.tombolKecil("Ya, Logout");
 
         tombolBatal.addActionListener(e -> dispose());
         tombolLogout.addActionListener(e -> {
@@ -59,9 +53,6 @@ public class KonfirmasiLogoutDialog extends JDialog {
         setContentPane(isi);
 
         getRootPane().setDefaultButton(tombolBatal); // Enter tidak langsung logout
-        setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
-        setResizable(false);
-        pack();
-        setLocationRelativeTo(frameAktif);
+        Tema.siapkanDialog(this, frameAktif);
     }
 }

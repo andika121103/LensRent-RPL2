@@ -49,10 +49,7 @@ public class FormAlatDialog extends JDialog {
         Tema.tambahField(kartu, "Status", pilihStatus);
         Tema.tambahField(kartu, "Keterangan (boleh kosong)", fieldKeterangan);
 
-        JLabel labelFoto = new JLabel("Foto (boleh kosong)");
-        labelFoto.setFont(Tema.font(Font.BOLD, 13));
-        labelFoto.setForeground(Tema.TEKS_SEKUNDER);
-        labelFoto.setAlignmentX(LEFT_ALIGNMENT);
+        JLabel labelFoto = Tema.label("Foto (boleh kosong)", Font.BOLD, 13, Tema.TEKS_SEKUNDER);
         JButton tombolFoto = new JButton("Pilih Foto...");
         tombolFoto.setToolTipText("JPG atau PNG, maksimal 5 MB");
         tombolFoto.setAlignmentX(LEFT_ALIGNMENT);
@@ -107,10 +104,7 @@ public class FormAlatDialog extends JDialog {
         isi.add(kolomFoto, BorderLayout.EAST);
         setContentPane(isi);
         getRootPane().setDefaultButton(tombolSimpan); // tekan Enter = Simpan
-        setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
-        setResizable(false);
-        pack();
-        setLocationRelativeTo(pemilik);
+        Tema.siapkanDialog(this, pemilik);
     }
 
     private void pilihFoto() {

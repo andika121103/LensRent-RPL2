@@ -5,7 +5,6 @@ import com.lensrent.service.AlatService;
 import com.lensrent.service.AuthService;
 import com.lensrent.service.PembayaranService;
 import com.lensrent.service.TransaksiService;
-import java.awt.Color;
 import java.awt.Component;
 import java.awt.Cursor;
 import java.awt.Dimension;
@@ -36,8 +35,8 @@ public class Sidebar extends JPanel {
         logo.setAlignmentX(Component.LEFT_ALIGNMENT);
         add(logo);
         add(Box.createVerticalStrut(28));
-        add(label(pengguna.getNama(), Font.BOLD, 15, Tema.PUTIH));
-        add(label("Admin", Font.PLAIN, 13, Tema.GARIS)); // hanya admin yang bisa login
+        add(Tema.label(pengguna.getNama(), Font.BOLD, 15, Tema.PUTIH));
+        add(Tema.label("Admin", Font.PLAIN, 13, Tema.GARIS)); // hanya admin yang bisa login
         add(Box.createVerticalStrut(28));
 
         List<JButton> semuaMenu = new ArrayList<>();
@@ -85,13 +84,5 @@ public class Sidebar extends JPanel {
                 ? BorderFactory.createCompoundBorder(BorderFactory.createMatteBorder(0, 3, 0, 0, Tema.ORANYE_TERANG),
                         BorderFactory.createEmptyBorder(8, 11, 8, 0))
                 : BorderFactory.createEmptyBorder(8, 14, 8, 0));
-    }
-
-    private static JLabel label(String teks, int gaya, int ukuran, Color warna) {
-        JLabel label = new JLabel(teks);
-        label.setFont(Tema.font(gaya, ukuran));
-        label.setForeground(warna);
-        label.setAlignmentX(Component.LEFT_ALIGNMENT);
-        return label;
     }
 }

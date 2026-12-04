@@ -7,7 +7,6 @@ import com.lensrent.service.TransaksiService;
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
 import java.util.List;
-import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
@@ -41,11 +40,9 @@ public class DataAlatPanel extends JPanel {
         super(new BorderLayout(16, 16)); // jarak 16 antara tabel dan foto
         this.alatService = alatService;
         this.transaksiService = transaksiService;
-        setBackground(Tema.KREM);
-        setBorder(BorderFactory.createEmptyBorder(28, 32, 28, 32));
+        Tema.halaman(this);
 
-        JButton tombolTambah = Tema.tombolUtama("Tambah Alat");
-        tombolTambah.setPreferredSize(null); // ukuran mengikuti teks, bukan selebar form
+        JButton tombolTambah = Tema.tombolKecil("Tambah Alat");
         JButton tombolUbah = new JButton("Ubah");
         JButton tombolHapus = new JButton("Hapus");
 
@@ -94,10 +91,7 @@ public class DataAlatPanel extends JPanel {
 
         add(atas, BorderLayout.NORTH);
         // lebar relatif kolom; nama alat paling panjang
-        int[] lebar = {175, 80, 80, 110, 50, 95, 110};
-        for (int i = 0; i < lebar.length; i++) {
-            tabel.getColumnModel().getColumn(i).setPreferredWidth(lebar[i]);
-        }
+        Tema.lebarKolom(tabel, 175, 80, 80, 110, 50, 95, 110);
         Tema.rataKanan(tabel, 3, 4, 5);
         Tema.kolomStatus(tabel, 6);
         add(new JScrollPane(tabel), BorderLayout.CENTER);

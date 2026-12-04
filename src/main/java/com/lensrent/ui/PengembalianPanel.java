@@ -6,7 +6,6 @@ import java.awt.BorderLayout;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
-import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -27,11 +26,9 @@ public class PengembalianPanel extends JPanel {
     public PengembalianPanel(TransaksiService transaksiService) {
         super(new BorderLayout(0, 16));
         this.transaksiService = transaksiService;
-        setBackground(Tema.KREM);
-        setBorder(BorderFactory.createEmptyBorder(28, 32, 28, 32));
+        Tema.halaman(this);
 
-        JButton tombolCatat = Tema.tombolUtama("Catat Pengembalian");
-        tombolCatat.setPreferredSize(null); // ukuran mengikuti teks, bukan selebar form
+        JButton tombolCatat = Tema.tombolKecil("Catat Pengembalian");
         JPanel tombol = new JPanel();
         tombol.setOpaque(false);
         tombol.add(tombolCatat);
